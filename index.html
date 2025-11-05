@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +25,7 @@
             margin: 0 auto;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             overflow: hidden;
         }
 
@@ -93,8 +94,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         h2 {
@@ -117,7 +125,7 @@
             padding: 20px;
             margin: 20px 0;
             border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .card.success {
@@ -140,7 +148,7 @@
             border-collapse: collapse;
             margin: 20px 0;
             background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         th {
@@ -242,17 +250,18 @@
             header h1 {
                 font-size: 1.8em;
             }
-            
+
             .content {
                 padding: 20px;
             }
-            
+
             table {
                 font-size: 0.9em;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -276,14 +285,17 @@
                 <h2>📋 Resumen Ejecutivo</h2>
                 <div class="card">
                     <p style="font-size: 1.1em; line-height: 1.8;">
-                        La aplicación <strong>VitalCrossfit</strong> demuestra una base sólida en aspectos fundamentales de seguridad, 
-                        con implementaciones correctas en criptografía, prevención de inyecciones y autenticación. 
-                        Sin embargo, existen oportunidades significativas de mejora en monitorización y controles de acceso granulares.
+                        La aplicación <strong>VitalCrossfit</strong> demuestra una base sólida en aspectos fundamentales
+                        de seguridad,
+                        con implementaciones correctas en criptografía, prevención de inyecciones y autenticación.
+                        Sin embargo, existen oportunidades significativas de mejora en monitorización y controles de
+                        acceso granulares.
                     </p>
                 </div>
 
                 <h3>Estado General de Seguridad</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
                     <div class="card success">
                         <h4 style="margin-bottom: 10px;">✅ Implementados</h4>
                         <p><strong>4 categorías</strong> con protecciones sólidas</p>
@@ -302,7 +314,7 @@
             <!-- FORTALEZAS -->
             <div id="fortalezas" class="section">
                 <h2>✅ Puntos Fuertes Implementados</h2>
-                
+
                 <table>
                     <thead>
                         <tr>
@@ -339,7 +351,7 @@
             <!-- MEJORAS -->
             <div id="mejoras" class="section">
                 <h2>⚠️ Áreas de Mejora Priorizadas</h2>
-                
+
                 <div class="card critical">
                     <h3 style="color: #c53030;">🔴 PRIORIDAD CRÍTICA</h3>
                     <table>
@@ -393,10 +405,10 @@
                         <li><strong>Auditoría de controles de acceso</strong></li>
                     </ol>
                     <div class="code-block">
-# Instalación de herramientas
-npm install winston morgan
-npm audit --audit-level moderate
-npx snyk test
+                        # Instalación de herramientas
+                        npm install winston morgan
+                        npm audit --audit-level moderate
+                        npx snyk test
                     </div>
                 </div>
 
@@ -429,56 +441,56 @@ npx snyk test
 
                 <h3>Sistema de Logging de Seguridad (A09)</h3>
                 <div class="code-block">
-// securityLogger.js
-const securityLogger = {
-  login: (userId, ip, success) => {
-    logger.info(`[SECURITY] Login ${success ? 'exitoso' : 'fallido'}`, {
-      userId, ip,
-      timestamp: new Date().toISOString()
-    });
-  },
-  accessViolation: (userId, resource, action) => {
-    logger.warn(`[SECURITY] Violación de acceso`, {
-      userId, resource, action,
-      timestamp: new Date().toISOString()
-    });
-  }
-};
+                    // securityLogger.js
+                    const securityLogger = {
+                    login: (userId, ip, success) => {
+                    logger.info(`[SECURITY] Login ${success ? 'exitoso' : 'fallido'}`, {
+                    userId, ip,
+                    timestamp: new Date().toISOString()
+                    });
+                    },
+                    accessViolation: (userId, resource, action) => {
+                    logger.warn(`[SECURITY] Violación de acceso`, {
+                    userId, resource, action,
+                    timestamp: new Date().toISOString()
+                    });
+                    }
+                    };
                 </div>
 
                 <h3>Validación de Propiedad de Recursos (A01)</h3>
                 <div class="code-block">
-// middleware/ownershipValidation.js
-const validarPropietarioRecurso = async (req, res, next) => {
-  const userId = req.user.id;
-  const resourceId = req.params.id;
+                    // middleware/ownershipValidation.js
+                    const validarPropietarioRecurso = async (req, res, next) => {
+                    const userId = req.user.id;
+                    const resourceId = req.params.id;
 
-  if (req.user.rol !== 'administrador') {
-    const recurso = await Recurso.findByPk(resourceId);
-    if (recurso.usuarioId !== userId) {
-      return res.status(403).json({ 
-        error: 'Acceso denegado al recurso' 
-      });
-    }
-  }
-  next();
-};
+                    if (req.user.rol !== 'administrador') {
+                    const recurso = await Recurso.findByPk(resourceId);
+                    if (recurso.usuarioId !== userId) {
+                    return res.status(403).json({
+                    error: 'Acceso denegado al recurso'
+                    });
+                    }
+                    }
+                    next();
+                    };
                 </div>
 
                 <h3>Comandos de Verificación</h3>
                 <div class="code-block">
-# Auditoría de seguridad
-npm audit
-npx snyk test
+                    # Auditoría de seguridad
+                    npm audit
+                    npx snyk test
 
-# Análisis estático
-npm run lint:security
+                    # Análisis estático
+                    npm run lint:security
 
-# Tests de seguridad
-npm run test:security
+                    # Tests de seguridad
+                    npm run test:security
 
-# Reporte de dependencias
-npx license-checker --summary
+                    # Reporte de dependencias
+                    npx license-checker --summary
                 </div>
             </div>
 
@@ -526,7 +538,7 @@ npx license-checker --summary
         <footer>
             <p><strong>VitalCrossfit Security Report</strong></p>
             <p>Análisis basado en OWASP Top 10 2021</p>
-            <p style="margin-top: 10px; font-size: 0.9em;">Versión 1.1 | Última actualización: Enero 2024</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Alumno: Carlos E. Rodriguez 🧑‍💻</p>
         </footer>
     </div>
 
@@ -551,11 +563,12 @@ npx license-checker --summary
             event.target.classList.add('active');
 
             // Scroll suave al inicio del contenido
-            document.querySelector('.content').scrollIntoView({ 
-                behavior: 'smooth', 
-                block: 'start' 
+            document.querySelector('.content').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
         }
     </script>
 </body>
+
 </html>
