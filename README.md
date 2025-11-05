@@ -9,24 +9,6 @@
 
 ---
 
-## 📋 Tabla de Contenidos
-
-- [Descripción](#-descripción)
-- [Características](#-características)
-- [Capturas de Pantalla](#-capturas-de-pantalla)
-- [Instalación](#-instalación)
-- [Uso](#-uso)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Tecnologías](#-tecnologías)
-- [Secciones del Dashboard](#-secciones-del-dashboard)
-- [Personalización](#-personalización)
-- [Mejoras Futuras](#-mejoras-futuras)
-- [Contribuciones](#-contribuciones)
-- [Licencia](#-licencia)
-- [Contacto](#-contacto)
-
----
-
 ## 🎯 Descripción
 
 Este proyecto es una **página web interactiva** que presenta de forma visual y profesional el análisis de seguridad completo de la plataforma **VitalCrossfit E-commerce**, siguiendo los estándares del **OWASP Top 10 2021**.
